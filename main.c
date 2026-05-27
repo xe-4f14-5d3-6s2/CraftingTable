@@ -13,7 +13,6 @@ char* input() {
 	int character;
 
 	while ((character = getchar()) != '\n' && character != EOF) {
-	
 		if (size + 1 >= capacity) {
 			capacity = capacity == 0 ? 16 : capacity * 2;
 			char* new = realloc(text, capacity);
@@ -21,6 +20,7 @@ char* input() {
 				free(text);
 				exit(1);
 			}
+			text = new;
 		}
 		text[size++] = character;
 	}
@@ -52,7 +52,6 @@ Args splitArgs(char* texto, const char sep[]) {
 }
 
 int main(){
-	printf("Crafting table\n\n");
 	char message[MSG_LEN] = " ";
 
 	Slot inventory[INV_SIZE];
@@ -67,6 +66,8 @@ int main(){
 	}
 
 	while (1) {
+		clear();
+		printf("Crafting Table\n\n");
 		for (int i = 0; i < CRAFT_SIZE; i++) {
 			for (int j = 0; j < CRAFT_SIZE; j++) {
 				printf("|%c", craftingtable[i][j].item.symbol);
@@ -91,13 +92,21 @@ int main(){
 		
 		Args args = splitArgs(command, " ");
 		
+		int commandFound = 0;
+		
+		if (args.argc <=0) {
+			continue;
+		}
+
 		for (size_t i = 0; i < CMDCount; i++){
 			if (strcmp(args.argv[0], commands[i].command) == 0){
 				commands[i].function(args, inventory, craftingtable, message);
+				commandFound = 1;
 			}
 		}
 
-		clear();
+		strcpy(message, commandFound == 0 ? "Comando desconocido." : message);
+		free(command);
 	}
 	return 1;
 }

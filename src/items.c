@@ -3,8 +3,8 @@
 #include <stdio.h>
 
 Item items[] = {
-	{"stick", '/'},
-	{"iron_ingot", 'O'}
+	{"iron_ingot", 'O'},
+	{"stick", '/'}
 };
 
 

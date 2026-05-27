@@ -28,5 +28,6 @@ typedef struct {
 extern Slot EMPTY_SLOT;
 
 void clear();
+int overflowIndex(int index, int size);
 
 #endif
