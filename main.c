@@ -66,7 +66,7 @@ int main(){
 	}
 
 	while (1) {
-//		clear();
+		clear();
 		printf("Crafting Table\n\n");
 		for (int i = 0; i < CRAFT_SIZE; i++) {
 			for (int j = 0; j < CRAFT_SIZE; j++) {
